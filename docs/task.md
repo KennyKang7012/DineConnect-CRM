@@ -13,3 +13,14 @@
     - [x] 實作 UI 元件 <!-- id: 10 -->
     - [x] 整合後端 API <!-- id: 11 -->
 - [x] 驗證與測試 <!-- id: 12 -->
+- [x] 介面 UI/UX 優化與美化 <!-- id: 13 -->
+    - [x] 配置 Tailwind CSS v4 與主體字型 <!-- id: 14 -->
+    - [x] 重新設計 `Layout` 殼層 (側邊欄、標頭) <!-- id: 15 -->
+    - [x] 優化首頁儀表板 (Dashboard) 數據卡片與字體層級 <!-- id: 16 -->
+    - [x] 現代化顧客列表 (Customer List) 表格樣式 <!-- id: 17 -->
+    - [x] 精煉顧客 360 視圖 (Customer 360) 佈局 <!-- id: 18 -->
+    - [x] 添加平滑過渡與微互動效果 <!-- id: 19 -->
+- [x] 修復 PostCSS/Tailwind v4 啟動錯誤 <!-- id: 20 -->
+    - [x] 切換至 `@tailwindcss/vite` 插件 <!-- id: 21 -->
+    - [x] 移除冗餘配置檔案 (`postcss.config.js`, `tailwind.config.js`) <!-- id: 22 -->
+    - [x] 修復 CSS `@import` 順序錯誤 <!-- id: 23 -->

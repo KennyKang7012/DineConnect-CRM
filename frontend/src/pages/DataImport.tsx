@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import api from '@/lib/api';
-import { UploadCloud, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { UploadCloud, CheckCircle, AlertCircle, Loader2, FileSpreadsheet, Info, ArrowRight, ShieldCheck } from 'lucide-react';
 import clsx from 'clsx';
 
 export const DataImport: React.FC = () => {
@@ -28,72 +28,113 @@ export const DataImport: React.FC = () => {
         }
     };
 
-    const UploadCard = ({ title, type, description }: { title: string, type: 'customers' | 'transactions', description: string }) => (
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex items-center gap-3 mb-4">
-                <div className="bg-blue-50 p-2 rounded-lg">
-                    <UploadCloud className="w-6 h-6 text-blue-600" />
-                </div>
-                <h3 className="font-semibold text-lg text-gray-800">{title}</h3>
+    const UploadCard = ({ title, type, description, step }: { title: string, type: 'customers' | 'transactions', description: string, step: number }) => (
+        <div className="group bg-white p-10 rounded-[2.5rem] border border-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 hover:border-indigo-100 transition-all duration-300 relative overflow-hidden">
+            <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                <FileSpreadsheet className="w-32 h-32" />
             </div>
-            <p className="text-gray-500 text-sm mb-6 min-h-[40px]">{description}</p>
 
-            <label className={clsx(
-                "flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg font-medium cursor-pointer transition-colors",
-                loading ? "bg-gray-100 text-gray-400 cursor-not-allowed" : "bg-indigo-600 text-white hover:bg-indigo-700"
-            )}>
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
-                {loading ? '處理中...' : '選擇檔案並上傳 (.xlsx)'}
-                <input
-                    type="file"
-                    accept=".xlsx"
-                    className="hidden"
-                    disabled={loading}
-                    onChange={(e) => e.target.files?.[0] && handleUpload(type, e.target.files[0])}
-                />
-            </label>
+            <div className="relative z-10">
+                <div className="flex items-center gap-4 mb-8">
+                    <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white font-display font-bold text-xl shadow-lg shadow-indigo-200">
+                        {step}
+                    </div>
+                    <div>
+                        <h3 className="font-display font-bold text-xl text-slate-800 tracking-tight">{title}</h3>
+                        <div className="text-indigo-500 text-[11px] font-bold uppercase tracking-widest mt-0.5">Step {step}</div>
+                    </div>
+                </div>
+
+                <p className="text-slate-500 text-sm leading-relaxed mb-10 min-h-[48px] max-w-xs">{description}</p>
+
+                <label className={clsx(
+                    "flex items-center justify-center gap-2.5 w-full py-4 px-6 rounded-2xl font-bold transition-all duration-200 shadow-sm",
+                    loading
+                        ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                        : "bg-white border border-slate-200 text-slate-700 hover:border-indigo-600 hover:text-indigo-600 hover:bg-indigo-50/30 cursor-pointer active:scale-[0.98]"
+                )}>
+                    {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <UploadCloud className="w-5 h-5" />}
+                    {loading ? '正在處理數據...' : '選擇 Excel 點擊上傳'}
+                    <input
+                        type="file"
+                        accept=".xlsx"
+                        className="hidden"
+                        disabled={loading}
+                        onChange={(e) => e.target.files?.[0] && handleUpload(type, e.target.files[0])}
+                    />
+                </label>
+            </div>
         </div>
     );
 
     return (
-        <div className="max-w-4xl mx-auto space-y-8">
-            <div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">資料匯入中心</h2>
-                <p className="text-gray-500">請依序匯入顧客資料與消費紀錄，建議先匯入顧客資料以建立關聯。</p>
-            </div>
-
-            {message && (
-                <div className={clsx(
-                    "p-4 rounded-lg flex items-center gap-3",
-                    message.type === 'success' ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"
-                )}>
-                    {message.type === 'success' ? <CheckCircle className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
-                    {message.text}
+        <div className="max-w-5xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-4">
+                <div>
+                    <h2 className="text-4xl font-display font-bold text-slate-800 tracking-tight">資料匯入中心</h2>
+                    <p className="text-slate-400 mt-3 flex items-center gap-2 font-medium">
+                        <ShieldCheck className="w-5 h-5 text-emerald-500" />
+                        安全地將您的顧客資料與消費紀錄整合至系統中
+                    </p>
                 </div>
-            )}
+                {message && (
+                    <div className={clsx(
+                        "p-4 px-6 rounded-2xl flex items-center gap-3 animate-in fade-in zoom-in duration-300 shadow-sm border",
+                        message.type === 'success' ? "bg-emerald-50 text-emerald-800 border-emerald-100" : "bg-rose-50 text-rose-800 border-rose-100"
+                    )}>
+                        {message.type === 'success' ? <CheckCircle className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
+                        <span className="font-bold text-sm">{message.text}</span>
+                    </div>
+                )}
+            </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-8 relative items-stretch">
+                <div className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
+                    <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-300 border-4 border-white shadow-sm ring-8 ring-slate-50/50">
+                        <ArrowRight className="w-8 h-8" />
+                    </div>
+                </div>
+
                 <UploadCard
-                    title="匯入顧客資料"
+                    title="顧客基本資料"
                     type="customers"
-                    description="上傳包含姓名、等級、過敏備註等欄位的顧客檔案 (顧客檔案資料.xlsx)"
+                    step={1}
+                    description="匯入顧客的姓名、性別、等級與過敏備註。這是系統分析的基礎背景。"
                 />
                 <UploadCard
-                    title="匯入消費紀錄"
+                    title="餐飲消費紀錄"
+                    step={2}
                     type="transactions"
-                    description="上傳包含消費金額、餐點、日期的交易紀錄 (顧客餐飲消費紀錄.xlsx)"
+                    description="匯入每筆交易的金額、餐點內容與滿意度評分。用於生成 360 度消費畫像。"
                 />
             </div>
 
-            <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-100">
-                <h4 className="font-medium text-yellow-800 mb-2 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4" /> 注意事項
-                </h4>
-                <ul className="list-disc list-inside text-sm text-yellow-700 space-y-1">
-                    <li>請確保檔案格式為 .xlsx</li>
-                    <li>顧客姓名必須相符才能正確關聯消費紀錄</li>
-                    <li>若顧客資料重複，系統將視為同一人處理 (或根據後端邏輯略過)</li>
-                </ul>
+            <div className="bg-slate-900 rounded-[2rem] p-8 text-white relative overflow-hidden shadow-2xl">
+                <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl"></div>
+                <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+                    <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md">
+                        <Info className="w-8 h-8 text-indigo-300" />
+                    </div>
+                    <div className="flex-1">
+                        <h4 className="font-display font-bold text-xl mb-2 flex items-center gap-2">
+                            輕鬆匯入指南
+                        </h4>
+                        <div className="grid md:grid-cols-3 gap-6 text-sm text-indigo-100/60 font-medium leading-relaxed mt-4">
+                            <div className="flex gap-3">
+                                <span className="text-white font-bold">01.</span>
+                                <div>請務必確保檔案為 <code className="text-white bg-white/10 px-1.5 rounded">.xlsx</code> 格式，避免使用 .csv 導致亂碼。</div>
+                            </div>
+                            <div className="flex gap-3 border-l border-white/10 pl-6">
+                                <span className="text-white font-bold">02.</span>
+                                <div>顧客姓名必須在兩份檔案中「完全一致」，系統才能精準建立關聯分析。</div>
+                            </div>
+                            <div className="flex gap-3 border-l border-white/10 pl-6">
+                                <span className="text-white font-bold">03.</span>
+                                <div>重複匯入同名顧客時，系統將視為同一人，並自動更新最新的等級與備註。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );
