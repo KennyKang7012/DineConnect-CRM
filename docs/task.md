@@ -24,3 +24,10 @@
     - [x] 切換至 `@tailwindcss/vite` 插件 <!-- id: 21 -->
     - [x] 移除冗餘配置檔案 (`postcss.config.js`, `tailwind.config.js`) <!-- id: 22 -->
     - [x] 修復 CSS `@import` 順序錯誤 <!-- id: 23 -->
+- [x] 修復 Uvicorn 啟動路徑錯誤 (2026/01) <!-- id: 24 -->
+    - [x] 重置 `.venv` 環境並執行 `uv sync` <!-- id: 25 -->
+- [x] 資料庫遷移至 PostgreSQL (2026/01) <!-- id: 26 -->
+    - [x] 整合 `python-dotenv` 與 `.env` 配置 <!-- id: 27 -->
+    - [x] 實作 PostgreSQL 動態連線邏輯 <!-- id: 28 -->
+    - [x] 執行資料遷移腳本並完成 250 筆資料同步驗證 <!-- id: 29 -->
+    - [x] 歸檔遷移與修正文件至 `docs/` <!-- id: 30 -->

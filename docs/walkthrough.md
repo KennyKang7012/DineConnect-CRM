@@ -91,3 +91,37 @@ npm run dev
     - 是否顯示正確的會員等級 (如：鑽石/黃金)。
     - 是否顯示「累積消費」與「平均客單」統計數字。
     - 下方是否列出該顧客的歷史消費明細。
+
+---
+
+## 🛠️ 環境修復紀錄：Uvicorn 啟動失敗 (2026/01)
+
+### 問題背景
+系統曾報錯：`error: Failed to spawn: uvicorn (os error 2)`。
+這是由於專案目錄重命名或移動（如從 `CRM_System` 改名為 `DineConnect-CRM`）後，Python 虛擬環境 (`.venv`) 中的執行路徑仍然指向舊目錄，導致 Python 直譯器無法找到 `uvicorn` 所致。
+
+### 解決方法
+重新同步虛擬環境以更新所有內部路徑：
+```bash
+cd backend
+rm -rf .venv
+uv sync
+```
+
+---
+
+## 🗄️ 資料庫遷移：SQLite 升級至 PostgreSQL (2026/01)
+
+為了提供更穩定的資料管理與併發處理能力，已將系統開發環境從 SQLite 遷移至 **PostgreSQL**。
+
+### 主要變更
+1.  **環境變數管理**：引入 `python-dotenv`，透過 `.env` 檔案管理資料庫連線資訊。
+2.  **動態連線邏輯**：更新 `database.py`，優化連線字串建構邏輯，支援空密碼 (macOS/Homebrew) 與動態 `DATABASE_URL`。
+3.  **自動遷移工具**：建立 `backend/scripts/migrate_to_postgres.py`，自動從舊的 `crm.db` 將資料同步至新資料庫。
+
+### 驗證
+後端啟動時將顯示為連接至 `postgresql://...` 並成功讀取 `pg_catalog.version()`。
+目前遷移預設資訊（macOS）：
+- **User**: `kennykang`
+- **Database**: `dineconnect_crm`
+- **Host**: `localhost`
