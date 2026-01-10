@@ -227,3 +227,18 @@ Zeabur 會持續「撥打電話」給您的服務，確認它還活著。
 > - 未驗證網域前，發信人必須是 `onboarding@resend.dev`。
 > - 未驗證網域前，收信人只能是您當初註冊 Resend 的那個信箱。
 > - **正式發信設定**：請參考詳細的 [網域驗證與發信設定手冊](file:///Users/kennykang/Desktop/VibeProj/Anti/DineConnect-CRM/docs/domain_verification_guide.md)。
+
+---
+
+## 🛠️ 生產環境問題修復：Zeabur 背景任務失敗 (2026/01)
+
+### 問題背景
+在 Zeabur 部署後，點擊發送郵件時日誌出現連線錯誤，且狀態立即變更為「發送失敗」。
+
+### 根本原因
+1. **Session 生命週期衝突**：原本背景任務共享了 API 請求的 `db_session`，當 API 回傳回應後連線即關閉，導致背景發信程式報錯。
+2. **頻率限制 (Rate Limit)**：Resend 免費版每秒僅限 2 封請求，原始程式發送過快導致請求被伺服器拒絕。
+
+### 解決方案
+1. **獨立連線管理**：修改 `backend/app/routers/marketing.py`，讓 `send_bulk_emails` 背景任務自行建立與關閉資料庫連線。
+2. **加入發送間隔**：在發信迴圈中加入 `time.sleep(0.6)`，確保每秒發送數維持在安全範圍內。
