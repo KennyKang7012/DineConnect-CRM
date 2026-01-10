@@ -157,9 +157,10 @@ uv sync
    - 第一階段使用 `node` 編譯 React 前端。
    - 第二階段使用 `python` 執行 FastAPI，並將前端產物納入鏡像中，實現單一容器整合部署。
 3. **明確配置**：新增 `zeabur.json` 設定動態埠口與生產環境的健康檢查路徑 (`/api/customers`)。
+4. **驅動程式修正**：將 Zeabur 環境變數中的 `DATABASE_URL` 前綴從 `postgresql://` 改為 `postgresql+psycopg2://`，確保 SQLAlchemy 明確使用正確的驅動程式與雲端 PostgreSQL 溝通。
 
 ### 部署注意事項 (Zeabur)
-- **環境變數**：請在 Zeabur 控制台的服務設定中，將 `DATABASE_URL` 設定為您 Zeabur PostgreSQL 提供的連線字串。
+- **環境變數**：請在 Zeabur 控制台的服務設定中，將 `DATABASE_URL` 設定為您 Zeabur PostgreSQL 提供的連線字串。推薦格式：`postgresql+psycopg2://<user>:<password>@<host>:<port>/<db>`。
 - **建構選擇**：Zeabur 會自動偵測到根目錄的 `Dockerfile` 並進行建構。
 
 ---
@@ -191,6 +192,7 @@ uv sync
 ### 4. 雲端資料庫與環境變數對接
 - **DATABASE_URL**：是雲端服務的「通訊協議」。
 - **自動化**：我們在 `database.py` 中寫了優先讀取 `DATABASE_URL` 的邏輯，這使得同份程式碼能自動在本地（使用 PostgreSQL@14）與雲端（使用 Zeabur DB）之間切換，無需修改代碼。
+- **驅動程式提示**：在 SQLAlchemy 中使用 PostgreSQL 時，建議連線字串使用 `postgresql+psycopg2://` 前綴，這能明確指定使用 `psycopg2` 驅動，避免部分環境報錯。
 
 ### 5. 健康檢查 (Health Check)
 Zeabur 會持續「撥打電話」給您的服務，確認它還活著。
