@@ -125,3 +125,39 @@ uv sync
 - **User**: `kennykang`
 - **Database**: `dineconnect_crm`
 - **Host**: `localhost`
+
+---
+
+## 🐘 PostgreSQL 連線修復：Connection Refused & Stale PID (2026/01)
+
+### 問題背景
+後端啟動時報錯 `psycopg2.OperationalError: connection to server at "localhost"... Connection refused`。
+檢查發現 Homebrew 服務 `postgresql@14` 處於 `error` 狀態，且無法透過正常的 `restart` 指令修復。
+
+### 診斷與根本原因
+- **偵測結果**：手動檢查資料庫目錄 `/usr/local/var/postgresql@14/` 時，發現 `postmaster.pid` 文件仍然存在。
+- **根本原因**：PostgreSQL 曾異常關閉，導致該 PID 文件未被清除。由於該文件鎖定了資料庫目錄，Homebrew 服務在啟動時會認為另一個進程正在運行而失敗，最終導致連線被拒絕。
+
+### 解決方法
+1. **停止服務**：`brew services stop postgresql@14`
+2. **清除鎖定**：手動刪除殘留文件 `rm -f /usr/local/var/postgresql@14/postmaster.pid`
+3. **重啟服務**：`brew services start postgresql@14`
+4. **驗證連線**：重啟後 Uvicorn 成功連接，且 `SQLModel` 完成資料表初始化日誌。
+
+---
+
+## 🚀 Zeabur 部署優化：前後端整合與 Docker 化 (2026/01)
+
+### 問題背景
+在 Zeabur 部署時遇到「健康檢查超時 (Health Check Timeout)」，原因是專案結構導致 Zeabur 誤判服務類型，且未能正確綁定雲端動態埠口。
+
+### 解決方法
+1. **後端整合靜態檔案**：修改 `backend/app/main.py`，使用 `fastapi.staticfiles` 掛載前端編譯後的 `dist` 目錄。
+2. **多階段建構 Dockerfile**：
+   - 第一階段使用 `node` 編譯 React 前端。
+   - 第二階段使用 `python` 執行 FastAPI，並將前端產物納入鏡像中，實現單一容器整合部署。
+3. **明確配置**：新增 `zeabur.json` 設定動態埠口與生產環境的健康檢查路徑 (`/api/customers`)。
+
+### 部署注意事項 (Zeabur)
+- **環境變數**：請在 Zeabur 控制台的服務設定中，將 `DATABASE_URL` 設定為您 Zeabur PostgreSQL 提供的連線字串。
+- **建構選擇**：Zeabur 會自動偵測到根目錄的 `Dockerfile` 並進行建構。

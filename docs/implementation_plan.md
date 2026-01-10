@@ -133,3 +133,20 @@
     - 撰寫 `migrate_to_postgres.py` 腳本。
     - 流程：從 SQLite 讀取 (Customer -> Transaction) -> 建立 Postgres 表格 -> 批次寫入新庫。
 4. **驗證**：檢查主鍵序列與外鍵關聯完整性。
+
+---
+
+# 🚀 Zeabur 部署優化實作計畫 (2026/01)
+
+## 專案目標
+解決單一倉庫 (Monorepo) 在 Zeabur 上的識別問題與健康檢查超時，實現前後端整合部署。
+
+## 關鍵變更
+1.  **整合靜態檔案**：在 `backend/app/main.py` 掛載前端 `dist`。
+2.  **多階段 Docker 定義**：
+    - **Step 1**: Node.js 編譯前端產物。
+    - **Step 2**: Python 安裝依賴並封裝產物。
+3.  **配置生產環境**：透過 `zeabur.json` 強制指定 `PORT` 與 `/api/customers` 健康檢查。
+
+## 驗證
+- 確認容器日誌顯示 `Uvicorn running on 0.0.0.0:8080` (由 Zeabur 動態決定)。

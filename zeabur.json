@@ -1,0 +1,10 @@
+{
+    "project": "DineConnect-CRM",
+    "name": "dineconnect-crm",
+    "port": 8080,
+    "healthCheck": {
+        "path": "/api/customers",
+        "interval": 10,
+        "timeout": 5
+    }
+}
