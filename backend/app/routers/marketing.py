@@ -70,6 +70,7 @@ def send_bulk_emails(campaign_id: int):
         success_count = 0
         fail_count = 0
         
+        import time
         for recipient in recipients:
             try:
                 # Render templates with customer/test name
@@ -85,6 +86,8 @@ def send_bulk_emails(campaign_id: int):
                         "html": personalized_content
                     })
                     success_count += 1
+                    # Respect Resend's free tier limit: 2 requests per second
+                    time.sleep(0.6)
                 else:
                     print(f"Dry Run: Sending email to {recipient['email']}")
                     success_count += 1
