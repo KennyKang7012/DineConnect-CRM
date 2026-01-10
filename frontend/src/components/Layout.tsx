@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Users, Upload, LayoutDashboard, Utensils, Bell, Settings } from 'lucide-react';
+import { Users, Upload, LayoutDashboard, Utensils, Bell, Settings, Mail } from 'lucide-react';
 import clsx from 'clsx';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -9,6 +9,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     const navItems = [
         { label: '總覽 Dashboard', path: '/', icon: LayoutDashboard },
         { label: '顧客列表', path: '/customers', icon: Users },
+        { label: '電郵行銷', path: '/marketing', icon: Mail },
         { label: '資料匯入', path: '/import', icon: Upload },
     ];
 

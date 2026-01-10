@@ -27,3 +27,14 @@ class TransactionBase(SQLModel):
 class Transaction(TransactionBase, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     customer: Optional[Customer] = Relationship(back_populates="transactions")
+
+class EmailCampaignBase(SQLModel):
+    subject: str
+    content: str
+    target_tier: Optional[str] = "所有"
+    manual_target: Optional[str] = None  # For manual testing
+    sent_at: datetime = Field(default_factory=datetime.utcnow)
+    status: str = "Draft"  # Draft, Sent, Failed
+
+class EmailCampaign(EmailCampaignBase, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)

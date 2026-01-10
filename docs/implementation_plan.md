@@ -150,3 +150,55 @@
 
 ## 驗證
 - 確認容器日誌顯示 `Uvicorn running on 0.0.0.0:8080` (由 Zeabur 動態決定)。
+
+---
+
+# 📧 電郵行銷功能實作計畫 (2026/01)
+
+## 專案目標
+本功能旨在讓餐廳管理人員能夠針對特定節日、促銷活動或優惠券發放，向客戶發送電子郵件，以提高客戶回訪率與品牌忠誠度。
+
+## 功能需求
+
+### 1. 後端功能 (Backend)
+*   **郵件發送服務整合**：整合電子郵件發送服務（建議使用 Resend 或 SendGrid，需透過環境變數配置 API Key）。
+*   **郵件範本管理**： 
+    *   支援基礎的 HTML 郵件範本。
+    *   範本中可包含動態標記（例如：`{{ name }}`）以自動帶入客戶名稱。
+*   **批次發送 API**： 
+    *   能夠根據客戶分級 (Tier) 或篩選條件批次發送郵件。
+    *   紀錄郵件發送狀態（成功/失敗）。
+*   **環境變數配置**： 
+    *   `EMAIL_SERVICE_API_KEY`: 郵件服務金鑰。
+    *   `EMAIL_FROM_ADDRESS`: 發件人郵件地址。
+
+### 2. 前端功能 (Frontend)
+*   **行銷活動頁面 (Marketing Page)**：
+    *   新增導覽列項目「電郵行銷」。
+    *   **郵件編輯器**：提供簡單的介面輸入郵件主旨 (Subject) 與內容 (Body)。
+    *   **對象篩選**：提供下拉選單選擇發送對象（例如：所有客戶、尊榮客戶、一般客戶等）。
+    *   **預覽功能**：發送前可預覽郵件內容。
+    *   **發送紀錄**：顯示歷史發送紀錄與結果。
+
+## 技術規格
+*   **Backend**: Python FastAPI, SQLModel (PostgreSQL).
+*   **Email Engine**: Resend (Python SDK) 或 SMTP.
+*   **Frontend**: React, Tailwind CSS.
+
+## 資料模型變更 (New)
+*   **EmailCampaign**: 
+    *   `id`: 主鍵
+    *   `subject`: 郵件主旨
+    *   `content`: 郵件內容 (HTML)
+    *   `target_tier`: 目標客群
+    *   `sent_at`: 發送時間
+    *   `status`: 狀態 (Draft/Sent/Failed)
+
+## 實作階段
+1.  **第一階段**：後端整合郵件發送 API 並建立基礎 API 介面。
+2.  **第二階段**：建立 `EmailCampaign` 資料模型與資料庫遷移。
+3.  **第三階段**：前端實作發送介面與範本預覽。
+4.  **第四階段**：整合測試並部署至 Zeabur。
+
+> [!IMPORTANT]
+> 開發前需先註冊 [Resend](https://resend.com/) 或類似服務帳號取得 API Key，並配置於 Zeabur 環境變數。

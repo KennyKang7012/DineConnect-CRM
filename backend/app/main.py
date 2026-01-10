@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from app.database import create_db_and_tables
-from app.routers import customers, data_import
+from app.routers import customers, data_import, marketing
 
 app = FastAPI(title="Restaurant CRM API")
 
@@ -23,6 +23,7 @@ def on_startup():
 # API Routes
 app.include_router(customers.router, prefix="/api", tags=["customers"])
 app.include_router(data_import.router, prefix="/api", tags=["data_import"])
+app.include_router(marketing.router, prefix="/api", tags=["marketing"])
 
 # Serve frontend static files in production
 # Assuming the frontend build is in 'dist' directory at the root level or adjacent to backend
