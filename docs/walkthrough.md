@@ -226,3 +226,4 @@ Zeabur 會持續「撥打電話」給您的服務，確認它還活著。
 > **Resend 免費帳號限制**：
 > - 未驗證網域前，發信人必須是 `onboarding@resend.dev`。
 > - 未驗證網域前，收信人只能是您當初註冊 Resend 的那個信箱。
+> - **正式發信設定**：請參考詳細的 [網域驗證與發信設定手冊](file:///Users/kennykang/Desktop/VibeProj/Anti/DineConnect-CRM/docs/domain_verification_guide.md)。
